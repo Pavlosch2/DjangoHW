@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'main',
     'hello_app',
     'library',
+    'warehouse',
     
 ]
 

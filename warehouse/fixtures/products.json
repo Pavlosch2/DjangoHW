@@ -1,0 +1,35 @@
+[
+  {
+    "model": "warehouse.product",
+    "pk": 1,
+    "fields": {
+      "name": "Сир",
+      "category": "Молочні",
+      "weight_grams": 300,
+      "expiry_date": "2025-02-15",
+      "price": "89.50"
+    }
+  },
+  {
+    "model": "warehouse.product",
+    "pk": 2,
+    "fields": {
+      "name": "Молоко",
+      "category": "Молочні",
+      "weight_grams": 1000,
+      "expiry_date": "2025-01-25",
+      "price": "42.00"
+    }
+  },
+  {
+    "model": "warehouse.product",
+    "pk": 3,
+    "fields": {
+      "name": "Шоколад",
+      "category": "Солодощі",
+      "weight_grams": 90,
+      "expiry_date": "2026-01-01",
+      "price": "36.00"
+    }
+  }
+]
