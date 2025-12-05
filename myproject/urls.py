@@ -22,5 +22,6 @@ urlpatterns = [
     path('', include('main.urls')),
     path("", include("hello_app.urls")),
     path("", include("warehouse.urls")),
+    path("", include("container.urls")),
 ]
 

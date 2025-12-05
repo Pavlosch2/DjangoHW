@@ -1,61 +1,43 @@
 from django.http import HttpResponse
-from django.utils import timezone
 from .models import Product
 import random
-from datetime import timedelta
+from faker import Faker
 
 
 def products_view(request):
     products = Product.objects.all()
 
-    rows = ""
+    html = "<h1>Список товарів</h1>"
+    html += "<table border='1' cellpadding='5'>"
+    html += "<tr><th>ID</th><th>Name</th><th>Brand</th><th>Part #</th><th>Origin</th><th>Price</th></tr>"
+
     for p in products:
-        rows += f"""
-            <tr>
-                <td>{p.name}</td>
-                <td>{p.category}</td>
-                <td>{p.weight_grams} г</td>
-                <td>{p.expiry_date}</td>
-                <td>{p.price} грн</td>
-            </tr>
+        html += f"""
+        <tr>
+            <td>{p.id}</td>
+            <td>{p.name}</td>
+            <td>{p.vehicle_brand}</td>
+            <td>{p.part_number}</td>
+            <td>{p.origin_country}</td>
+            <td>{p.price}</td>
+        </tr>
         """
 
-    html = f"""
-        <h1>Список товарів</h1>
-        <table border="1" cellpadding="5">
-            <tr>
-                <th>Назва</th>
-                <th>Категорія</th>
-                <th>Вага</th>
-                <th>Термін придатності</th>
-                <th>Ціна</th>
-            </tr>
-            {rows}
-        </table>
-        <br>
-        <a href="/replenish/5">Додати 5 нових товарів</a>
-    """
-
+    html += "</table>"
     return HttpResponse(html)
 
-
 def replenish_view(request, count):
-    names = ["Йогурт", "Печиво", "Ковбаса", "Сир твердий", "Кефір", "Батончик", "Олія", "Сметана"]
-    categories = ["Молочні", "М'ясні", "Солодощі", "Хлібобулочні", "Олії"]
+    fake = Faker()
+    brands = ["BMW", "Audi", "Mercedes", "Toyota", "Honda"]
+    countries = ["Germany", "Japan", "USA", "Poland", "China"]
 
     for _ in range(count):
-        name = random.choice(names)
-        category = random.choice(categories)
-        weight = random.randint(100, 1500)
-        expiry = timezone.now().date() + timedelta(days=random.randint(10, 365))
-        price = round(random.uniform(20, 200), 2)
-
         Product.objects.create(
-            name=name,
-            category=category,
-            weight_grams=weight,
-            expiry_date=expiry,
-            price=price
+            name=fake.word().capitalize() + " Part",
+            vehicle_brand=random.choice(brands),
+            part_number=f"PN-{fake.random_number(6)}",
+            origin_country=random.choice(countries),
+            price=round(random.uniform(10, 500), 2)
         )
 
-    return HttpResponse(f"<h1>Додано {count} нових записів!</h1><a href='/products'>Переглянути товари</a>")
+    return HttpResponse(f"Додано {count} нових записів!")

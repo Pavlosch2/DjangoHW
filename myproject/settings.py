@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     'hello_app',
     'library',
     'warehouse',
-    
+    'container',
 ]
 
 MIDDLEWARE = [
